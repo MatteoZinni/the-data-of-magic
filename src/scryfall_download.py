@@ -1,7 +1,40 @@
+# 000 — Shaping the Vault
+# Scryfall Bulk Data Downloader
+#
+# Purpose
+# -------
+# Download and maintain the local Scryfall bulk dataset used by the
+# MTG Data Science project.
+#
+# Role in the project
+# -------------------
+# This script is the data ingestion entry point for Scryfall bulk data.
+# It checks the locally stored dataset metadata against the current
+# Scryfall metadata and downloads the dataset only when a new version
+# is available.
+#
+# Data source
+# -----------
+# Scryfall Bulk Data API
+#
+# Workflow
+# --------
+# 1. Load previously stored metadata
+# 2. Query Scryfall for available bulk datasets
+# 3. Check the default_cards dataset for updates
+# 4. Download the dataset when a new version is detected
+# 5. Update the local metadata
+#
+# Output
+# ------
+# The current default_cards dataset and its associated metadata are
+# stored in the project's data/raw directory.
+
+# Import functions from modules
 from pathlib import Path
 from datetime import datetime
 
-# Import utility functions and constants from the same folder
+# Import utility functions and constants from scryfall_utils.py
 from scryfall_utils import (
     load_previous_metadata,
     save_metadata,
