@@ -5,8 +5,27 @@ The Data of Magic is a Python-based project focused on collecting, organizing, p
 
 ## Projects
 
-- [000 — Shaping the Vault](grimoire/000_shaping_the_vault/README.md)
-- [001 — Shaping the Vault](grimoire/001_shaping_the_vault/README.md)
+- [000 - Shaping the Vault](grimoire/000_shaping_the_vault/README.md)
+- [001 - Shaping the Vault](grimoire/001_shaping_the_vault/README.md)
 
-## 000 — Shaping the Vault
-Shaping the Vault establishes the data foundation for The Data of Magic project. Its purpose is to acquire, organize, inspect, and prepare the datasets provided by Scryfall, creating a reliable and reusable data repository for future studies. The workflow begins by retrieving the available bulk datasets and preserving their original compressed files. It then explores their structure, identifies relevant fields and relationships, and defines the necessary preparation and validation steps. The resulting processed datasets will serve as a consistent starting point for subsequent data exploration, analysis, and visualization projects. Rather than addressing specific research questions, this project focuses on building and maintaining the data infrastructure that supports the entire analytical workflow.
+## 000 - Shaping the Vault
+
+**Purpose**
+Establishes the data foundation of *The Data of Magic* by collecting and preparing the datasets provided by Scryfall. This section focuses on building a reliable and reusable data repository that supports all subsequent analytical projects.
+
+**Project scope**
+This section addresses data acquisition and infrastructure rather than specific research questions. Its outputs provide the starting point for the analytical projects developed throughout the repository.
+
+**Objectives**
+- Retrieve and preserve Scryfall's original bulk datasets.
+- Explore dataset structures, fields, and relationships.
+- Identify the information relevant to future analyses.
+- Define data preparation, cleaning, and validation procedures.
+- Organize the resulting datasets into a consistent and reusable repository.
+
+**Key Findings and Outcomes**
+- Acquired and locally preserved the original Scryfall bulk datasets.
+- Explored the structure and organization of the available data.
+- Identified relevant datasets, attributes, and relationships.
+- Established the initial data preparation and validation workflow.
+- Created the foundation for subsequent data exploration, analysis, and visualization.
