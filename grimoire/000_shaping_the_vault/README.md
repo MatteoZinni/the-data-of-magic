@@ -18,11 +18,10 @@ The project follows a workflow divided into three main stages.
 
 ### 1. Data Acquisition
 The first stage focuses on retrieving the bulk datasets provided by Scryfall. The acquisition process includes:
-
-Accessing the available bulk data information.
-Identifying the datasets relevant to the project.
-Downloading the corresponding files.
-Preserving the original compressed files.
+1. Accessing the available bulk data information.
+2. Identifying the datasets relevant to the project.
+3. Downloading the corresponding files.
+4. Preserving the original compressed files.
 This stage establishes the initial collection of source data used throughout the project.
 
 ### 2. Data Storage
@@ -30,12 +29,55 @@ After acquisition, the downloaded datasets are organized within the project's da
 
 ### 3. Data Inspection
 The final stage explores the structure and content of the acquired datasets. The inspection process is divided into several steps:
-
-1. Dataset Records: The first record of each dataset is examined to obtain an initial overview of its structure and the information it contains. Available Fields and Data Types
-2. Available Fields and Data Types: The available fields and their corresponding Python data types are inspected to understand how information is organized within individual datasets.
-3. Compare Available Fields: the fields available across datasets are compared to identify common attributes and dataset-specific information. 
-4. Compare Field Types Across Datasets he Python data types associated with corresponding fields are compared to identify differences in data representation across datasets.
+1. **Dataset Records:** the first record of each dataset is examined to obtain an initial overview of its structure and the information it contains. Available Fields and Data Types
+2. **Available Fields and Data Types:** the available fields and their corresponding Python data types are inspected to understand how information is organized within individual datasets.
+3. **Compare Available Fields:** the fields available across datasets are compared to identify common attributes and dataset-specific information. 
+4. **Compare Field Types Across Datasets:** the Python data types associated with corresponding fields are compared to identify differences in data representation across datasets.
 
 Together, these steps provide a structured overview of the available information and highlight similarities and differences in dataset organization.
 
 ## Findings
+1. **Dataset Overview:**: total of seven datasets were successfully acquired from Scryfall and preserved as compressed JSONL files. The downloaded files have a combined compressed size of 552.57 MB, with considerable differences in size across datasets.
+
+|     Dataset    | Compressed Size |
+|:--------------:|----------------:|
+| all_cards      |       389.20 MB |
+| art_tags       |        12.84 MB |
+| default_cards  |        77.52 MB |
+| oracle_cards   |        24.36 MB |
+| oracle_tags    |         5.84 MB |
+| rulings        |         5.25 MB |
+| unique_artwork |        37.56 MB |
+
+The `all_cards` dataset is by far the largest, accounting for approximately 70.4% of the total compressed size. `default_cards` is the second largest dataset, followed by `unique_artwork` and `oracle_cards`. By contrast, `art_tags`, `oracle_tags`, and `rulings` occupy considerably less storage space. These differences reflect the varying scope and content of the available datasets.
+
+2. **Dataset Structure:**: the inspection of the first record of each dataset revealed differences in the number of available fields.
+Three main structural groups can be identified:
+- Card datasets: `all_cards`, `default_cards`, `oracle_cards`, `unique_artwork`, containing between 63 and 69 fields.
+- Tag datasets: `art_tags` and `oracle_tags`, both containing 11 fields.
+- Rulings dataset: a more compact structure consisting of 5 fields.
+
+An important observation is that `all_cards`, `default_cards`, and `unique_artwork` share exactly the same 63 fields. The `oracle_cards` dataset contains 69 fields, including additional attributes such as `power`, `toughness`, `watermark`, `flavor_text`, `frame_effects`, `security_stamp`, `edhrec_rank`, and `preview`.This highlights the structural similarities between some datasets, as well as the additional information provided by others.
+
+3. **Field Availability Across Datasets:** the comparison of available fields revealed which attributes are shared across datasets and which are specific to individual collections. The main observations include:
+- Shared fields: several card-related datasets share a common set of attributes, particularly all_cards, default_cards, and unique_artwork, which contain identical field structures.
+- Specialized fields: some attributes are available only in specific datasets. For example, `watermark` is exclusive to `oracle_cards` among the inspected datasets, while aliases is present in `art_tags` and `oracle_tags`.
+- Different dataset scopes: `art_tags`, `oracle_tags`, and rulings have distinct field structures reflecting their specialized content.
+
+The field availability comparison prov:ides an overview of the information covered by each dataset and helps identify which sources are suitable for different data exploration and analysis purposes.
+
+4. **Field Data Types Across Datasets:** the comparison of Python data types provided additional insight into how information is represented across the datasets. The inspection also highlighted the presence of different data structures:
+- Scalar values: types such as _str_, _int_, _float_, and _bool_ represent individual values.
+- Lists: fields such as _colors_, _artist_ids_, and _all parts_ contain collections of elements.
+- Dictionaries: fields such as _image uris_, _legalities_, and _prices_ store structured information as key-value mappings.
+
+A difference was also identified in the description _field_ of the tag datasets: its type is _NoneType_ in the inspected art_tags record and _str_ in the inspected `oracle_tags` record. This illustrates that fields with the same name may not always have the same Python data type across datasets. It is important to note that this comparison is based on the first record of each dataset and therefore provides an initial overview rather than a complete validation of all records.
+
+5. **Key Observations**: the overall inspection highlights several important characteristics of the Scryfall bulk datasets.
+- Different dataset scopes: The seven datasets provide different collections and representations of Magic: The Gathering information.
+- Shared structural foundations: some datasets, particularly all_cards, default_cards, and unique_artwork, share identical field structures.
+- Specialized information: other datasets provide specific attributes and information according to their individual purposes.
+Consistent data representation: many shared fields maintain consistent Python data types across the inspected datasets.
+- Structured data values: the presence of lists and dictionaries shows that several attributes contain collections or nested information rather than simple scalar values.
+Together, these findings provide a clearer understanding of the available Scryfall data, its organization, and its potential uses.
+They also establish a useful reference for subsequent subprojects, which can select and process the datasets according to their specific requirements.

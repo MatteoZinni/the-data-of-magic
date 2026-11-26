@@ -24,8 +24,3 @@ This section addresses data acquisition and infrastructure rather than specific 
 - Organize the resulting datasets into a consistent and reusable repository.
 
 **Key Findings and Outcomes**
-- Acquired and locally preserved the original Scryfall bulk datasets.
-- Explored the structure and organization of the available data.
-- Identified relevant datasets, attributes, and relationships.
-- Established the initial data preparation and validation workflow.
-- Created the foundation for subsequent data exploration, analysis, and visualization.
