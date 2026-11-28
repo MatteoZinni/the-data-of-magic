@@ -36,8 +36,18 @@ The final stage explores the structure and content of the acquired datasets. The
 
 Together, these steps provide a structured overview of the available information and highlight similarities and differences in dataset organization.
 
+## Methods and Implementation
+The Scryfall Bulk Data Utilities (`scryfall_utils.py`) module provides reusable functions for retrieving Scryfall bulk dataset information, managing local metadata, and downloading dataset files. The module defines the main project paths, separating raw dataset files from metadata. The data/raw directory is used to store downloaded files, while data/metadata contains the local metadata file, bulk_metadata.json. Both directories are automatically created if they do not already exist.
+The metadata management functions support the tracking of dataset versions across successive executions:
+- `load_previous_metadata()` reads the metadata saved during previous runs, returning an empty dictionary when no metadata file is available.
+- `save_metadata(metadata)` stores the supplied metadata in JSON format, making it available for subsequent update checks.
+The interaction with the Scryfall Bulk Data API is handled by fetch_bulk_data_info(), which retrieves the list of available bulk datasets and returns their metadata. This information includes attributes such as dataset type, size, update timestamp, and download URI. The module also provides two functions for managing dataset updates and downloads:
+- `identify_updates` (`current_bulk_data`, `previous_metadata`) compares the current `updated_at` timestamps provided by Scryfall with those stored locally. It returns datasets that are new or whose recorded update timestamp has changed.
+- `download_file(url, filepath)` downloads a dataset from the specified URL and saves it to the destination path.
+These utilities provide the supporting functionality for the Scryfall data acquisition process. They are used by the Scryfall Bulk Data Downloader script, which coordinates the ingestion workflow by retrieving dataset information, checking for updates, downloading new versions, and maintaining the local metadata.
+
 ## Findings
-1. **Dataset Overview:**: total of seven datasets were successfully acquired from Scryfall and preserved as compressed JSONL files. The downloaded files have a combined compressed size of 552.57 MB, with considerable differences in size across datasets.
+1. **Dataset Overview:**: total of seven datasets were successfully acquired from Scryfall and preserved as compressed JSONL files. The downloaded files have a combined compressed size of 552.57 MB, with considerable differences in size across datasets. The `all_cards` dataset is by far the largest, accounting for approximately 70.4% of the total compressed size. `default_cards` is the second largest dataset, followed by `unique_artwork` and `oracle_cards`. By contrast, `art_tags`, `oracle_tags`, and `rulings` occupy considerably less storage space. These differences reflect the varying scope and content of the available datasets.
 
 |     Dataset    | Compressed Size |
 |:--------------:|----------------:|
@@ -49,9 +59,7 @@ Together, these steps provide a structured overview of the available information
 | rulings        |         5.25 MB |
 | unique_artwork |        37.56 MB |
 
-The `all_cards` dataset is by far the largest, accounting for approximately 70.4% of the total compressed size. `default_cards` is the second largest dataset, followed by `unique_artwork` and `oracle_cards`. By contrast, `art_tags`, `oracle_tags`, and `rulings` occupy considerably less storage space. These differences reflect the varying scope and content of the available datasets.
-
-2. **Dataset Structure:**: the inspection of the first record of each dataset revealed differences in the number of available fields.
+2. **Dataset Structure:** the inspection of the first record of each dataset revealed differences in the number of available fields.
 Three main structural groups can be identified:
 - Card datasets: `all_cards`, `default_cards`, `oracle_cards`, `unique_artwork`, containing between 63 and 69 fields.
 - Tag datasets: `art_tags` and `oracle_tags`, both containing 11 fields.
